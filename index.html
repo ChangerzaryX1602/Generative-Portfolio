@@ -63,6 +63,13 @@
             text-transform: uppercase;
         }
 
+        .headline {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent-color);
+            margin-top: 2px;
+        }
+
         .personal-details {
             font-size: 11px;
             color: #555;
@@ -70,6 +77,11 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 2px;
+        }
+
+        .personal-details a {
+            color: inherit;
+            text-decoration: none;
         }
 
         h2 {
@@ -188,19 +200,30 @@
             const container = document.getElementById('resume');
             
             // Header
+            const profileLinks = [
+                data.personal.github
+                    ? `<strong>GitHub:</strong> <a href="${data.personal.github}">${data.personal.github.replace(/^https?:\/\//, '')}</a>`
+                    : '',
+                data.personal.linkedin
+                    ? `<strong>LinkedIn:</strong> <a href="${data.personal.linkedin}">${data.personal.linkedin.replace(/^https?:\/\//, '')}</a>`
+                    : '',
+            ].filter(Boolean).join(' | ');
+
             let html = `
                 <header>
                     <div class="header-text">
                         <h1>${data.personal.name}</h1>
+                        ${data.personal.title ? `<div class="headline">${data.personal.title}</div>` : ''}
                         <div class="personal-details">
-                            <div class="contact-line">
+                            <div style="grid-column: 1 / -1;">
                                 ${data.personal.email} | ${data.personal.phone} | ${data.personal.location}
+                                | <strong>Date of Birth:</strong> ${data.personal.dateOfBirth}
+                                | <strong>Nationality:</strong> ${data.personal.nationality}
                             </div>
-                            <div><strong>Date of Birth:</strong> ${data.personal.dateOfBirth}</div>
-                            <div><strong>Nationality:</strong> ${data.personal.nationality}</div>
-                            <div style="grid-column: 1 / -1; margin-top: 5px;">
+                            <div style="grid-column: 1 / -1; margin-top: 3px;">
                                 <strong>Address:</strong> ${data.personal.address}
                             </div>
+                            ${profileLinks ? `<div style="grid-column: 1 / -1; margin-top: 3px;">${profileLinks}</div>` : ''}
                         </div>
                     </div>
                     <img src="${data.personal.photo}" alt="${data.personal.name}" class="profile-photo">
@@ -273,7 +296,9 @@
             container.innerHTML = html;
             
             // Update title
-            document.title = `Resume - ${data.personal.name}`;
+            document.title = data.personal.title
+                ? `${data.personal.name} - ${data.personal.title}`
+                : `Resume - ${data.personal.name}`;
             
             // Fit to page
             fitToPage();

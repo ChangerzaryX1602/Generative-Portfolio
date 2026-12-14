@@ -43,6 +43,8 @@ const fs = require("fs");
     format: "A4",
     printBackground: true, // This prints the background of the element, but body background is removed by @media print
     margin: { top: 0, right: 0, bottom: 0, left: 0 },
+    tagged: true, // Structured PDF for accessibility and ATS text extraction
+    outline: true,
   });
 
   console.log("Generating JPG...");
